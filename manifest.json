@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "BASE",
+  "short_name": "BASE",
+  "version": "1.5.0",
+  "description": "Clean and personal new tab start screen.",
+  "permissions": ["storage", "geolocation"],
+  "host_permissions": ["https://api.open-meteo.com/*", "https://geolocation-db.com/*"],
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  }
+}

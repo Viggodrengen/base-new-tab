@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BASE</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='0.9em' font-size='88'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="top">
+        <section class="hero">
+          <div id="clock" class="clock">00.00</div>
+          <h1 id="greeting" class="greeting">Goddag</h1>
+        </section>
+
+        <section class="weather" aria-live="polite">
+          <div id="weatherTemp" class="weather-temp">--°</div>
+          <div id="weatherText" class="weather-text">Henter vejr...</div>
+        </section>
+
+        <div class="theme-area">
+          <button id="themeToggleButton" class="ghost-btn" type="button" aria-expanded="false">
+            Temaer
+          </button>
+          <div id="themeMenu" class="theme-menu" hidden>
+            <div id="themePicker" class="theme-picker"></div>
+          </div>
+        </div>
+      </header>
+
+      <section class="utility-row">
+        <label class="inline-field focus">
+          <span class="field-label">Today's focus</span>
+          <input
+            id="focusInput"
+            class="text-input"
+            type="text"
+            placeholder="Skriv dagens fokus..."
+            maxlength="160"
+          />
+        </label>
+
+        <div class="utility-right">
+          <label class="inline-field search">
+            <span class="field-label">Søg i apps</span>
+            <input
+              id="searchInput"
+              class="text-input"
+              type="search"
+              placeholder="Søg i apps..."
+              autocomplete="off"
+            />
+          </label>
+
+          <button id="addAppButton" class="ghost-btn strong" type="button">+ Tilføj app</button>
+        </div>
+      </section>
+
+      <section id="appsSections" class="apps-sections"></section>
+    </main>
+
+    <dialog id="appDialog" class="dialog">
+      <form id="appForm" method="dialog" class="dialog-form">
+        <h3 id="dialogTitle" class="dialog-title">Tilføj app</h3>
+        <input id="appIdInput" type="hidden" />
+
+        <label class="field-label" for="appNameInput">Navn</label>
+        <input id="appNameInput" class="form-input" type="text" required maxlength="60" />
+
+        <label class="field-label" for="appUrlInput">URL</label>
+        <input
+          id="appUrlInput"
+          class="form-input"
+          type="text"
+          placeholder="fx https://chatgpt.com"
+          required
+        />
+
+        <label class="field-label" for="appIconInput">Emoji/ikon (valgfri)</label>
+        <input id="appIconInput" class="form-input" type="text" maxlength="3" placeholder="💬" />
+
+        <label class="field-label" for="appModeInput">Sektion</label>
+        <select id="appModeInput" class="form-input"></select>
+
+        <div class="dialog-actions">
+          <button id="cancelDialogButton" class="ghost-btn" type="button">Annuller</button>
+          <button class="ghost-btn strong" type="submit">Gem</button>
+        </div>
+      </form>
+    </dialog>
+
+    <template id="appCardTemplate">
+      <article class="app-row">
+        <button class="app-open" type="button">
+          <span class="app-icon"></span>
+          <span class="app-copy">
+            <strong class="app-name"></strong>
+            <span class="app-url"></span>
+          </span>
+        </button>
+        <div class="app-actions">
+          <button class="drag-handle" type="button" draggable="true" title="Træk for at flytte">
+            ≡
+          </button>
+          <button class="tiny-btn edit-btn" type="button" title="Rediger">Rediger</button>
+          <button class="tiny-btn delete-btn" type="button" title="Slet">Slet</button>
+        </div>
+      </article>
+    </template>
+
+    <template id="modeSectionTemplate">
+      <section class="mode-section">
+        <header class="mode-header">
+          <button class="mode-toggle" type="button">
+            <span class="mode-title"></span>
+            <span class="mode-chevron">▾</span>
+          </button>
+          <div class="mode-meta">
+            <button class="mode-drag-handle" type="button" draggable="true" title="Træk sektion">
+              ⋮⋮
+            </button>
+            <button class="tiny-btn add-mode-btn" type="button">+ Tilføj</button>
+          </div>
+        </header>
+        <div class="mode-grid"></div>
+      </section>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
