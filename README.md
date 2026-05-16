@@ -8,7 +8,7 @@ BASE is a clean Chrome New Tab replacement built with Manifest V3.
 
 - Large clock + greeting
 - Weather block (location-based)
-- App sections: `Privat`, `Arbejde`, `Studie`, `Random`
+- App sections: `Personal`, `Work`, `Study`, `Random`
 - Add / edit / delete apps
 - Drag-and-drop app sorting
 - Drag-and-drop section sorting
@@ -57,19 +57,6 @@ You can also just edit apps directly in the UI after installation.
 ## Share with friends
 
 Your friends can clone/download this repository and install it with **Load unpacked**.
-
-## Where people discover it
-
-1. **Chrome Web Store** (best channel for installs)
-2. Reddit (`r/chrome_extensions`, `r/SideProject`)
-3. Product Hunt
-4. X / LinkedIn demo post with GIF/screenshot
-5. Direct GitHub link in your bio or portfolio
-
-For Chrome Web Store publishing, use Google’s official flow:
-<https://developer.chrome.com/docs/webstore/publish/>
-
-Note: The screenshot above includes personal data. Replace it with a neutral demo screenshot before broad promotion.
 
 ## License
 

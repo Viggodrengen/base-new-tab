@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="da">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -21,17 +21,17 @@
       <header class="top">
         <section class="hero">
           <div id="clock" class="clock">00.00</div>
-          <h1 id="greeting" class="greeting">Goddag</h1>
+          <h1 id="greeting" class="greeting">Good day</h1>
         </section>
 
         <section class="weather" aria-live="polite">
           <div id="weatherTemp" class="weather-temp">--°</div>
-          <div id="weatherText" class="weather-text">Henter vejr...</div>
+          <div id="weatherText" class="weather-text">Loading weather...</div>
         </section>
 
         <div class="theme-area">
           <button id="themeToggleButton" class="ghost-btn" type="button" aria-expanded="false">
-            Temaer
+            Themes
           </button>
           <div id="themeMenu" class="theme-menu" hidden>
             <div id="themePicker" class="theme-picker"></div>
@@ -46,24 +46,24 @@
             id="focusInput"
             class="text-input"
             type="text"
-            placeholder="Skriv dagens fokus..."
+            placeholder="Write today's focus..."
             maxlength="160"
           />
         </label>
 
         <div class="utility-right">
           <label class="inline-field search">
-            <span class="field-label">Søg i apps</span>
+            <span class="field-label">Search apps</span>
             <input
               id="searchInput"
               class="text-input"
               type="search"
-              placeholder="Søg i apps..."
+              placeholder="Search apps..."
               autocomplete="off"
             />
           </label>
 
-          <button id="addAppButton" class="ghost-btn strong" type="button">+ Tilføj app</button>
+          <button id="addAppButton" class="ghost-btn strong" type="button">+ Add app</button>
         </div>
       </section>
 
@@ -72,10 +72,10 @@
 
     <dialog id="appDialog" class="dialog">
       <form id="appForm" method="dialog" class="dialog-form">
-        <h3 id="dialogTitle" class="dialog-title">Tilføj app</h3>
+        <h3 id="dialogTitle" class="dialog-title">Add app</h3>
         <input id="appIdInput" type="hidden" />
 
-        <label class="field-label" for="appNameInput">Navn</label>
+        <label class="field-label" for="appNameInput">Name</label>
         <input id="appNameInput" class="form-input" type="text" required maxlength="60" />
 
         <label class="field-label" for="appUrlInput">URL</label>
@@ -83,19 +83,19 @@
           id="appUrlInput"
           class="form-input"
           type="text"
-          placeholder="fx https://chatgpt.com"
+          placeholder="e.g. https://chatgpt.com"
           required
         />
 
-        <label class="field-label" for="appIconInput">Emoji/ikon (valgfri)</label>
+        <label class="field-label" for="appIconInput">Emoji/icon (optional)</label>
         <input id="appIconInput" class="form-input" type="text" maxlength="3" placeholder="💬" />
 
-        <label class="field-label" for="appModeInput">Sektion</label>
+        <label class="field-label" for="appModeInput">Section</label>
         <select id="appModeInput" class="form-input"></select>
 
         <div class="dialog-actions">
-          <button id="cancelDialogButton" class="ghost-btn" type="button">Annuller</button>
-          <button class="ghost-btn strong" type="submit">Gem</button>
+          <button id="cancelDialogButton" class="ghost-btn" type="button">Cancel</button>
+          <button class="ghost-btn strong" type="submit">Save</button>
         </div>
       </form>
     </dialog>
@@ -110,11 +110,11 @@
           </span>
         </button>
         <div class="app-actions">
-          <button class="drag-handle" type="button" draggable="true" title="Træk for at flytte">
+          <button class="drag-handle" type="button" draggable="true" title="Drag to move">
             ≡
           </button>
-          <button class="tiny-btn edit-btn" type="button" title="Rediger">Rediger</button>
-          <button class="tiny-btn delete-btn" type="button" title="Slet">Slet</button>
+          <button class="tiny-btn edit-btn" type="button" title="Edit">Edit</button>
+          <button class="tiny-btn delete-btn" type="button" title="Delete">Delete</button>
         </div>
       </article>
     </template>
@@ -127,10 +127,10 @@
             <span class="mode-chevron">▾</span>
           </button>
           <div class="mode-meta">
-            <button class="mode-drag-handle" type="button" draggable="true" title="Træk sektion">
+            <button class="mode-drag-handle" type="button" draggable="true" title="Drag section">
               ⋮⋮
             </button>
-            <button class="tiny-btn add-mode-btn" type="button">+ Tilføj</button>
+            <button class="tiny-btn add-mode-btn" type="button">+ Add</button>
           </div>
         </header>
         <div class="mode-grid"></div>

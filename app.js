@@ -1,23 +1,23 @@
 const STORAGE_KEY = "baseStartStateV1";
 const LEGACY_STORAGE_KEYS = ["victorNewTabStateV2", "victorNewTabStateV1"];
-const MODES = ["Privat", "Arbejde", "Studie", "Random"];
+const MODES = ["Personal", "Work", "Study", "Random"];
 const BOOKMARK_PRESET_VERSION = 3;
 
 const BOOKMARK_PRESET_APPS = [
-  { name: "YouTube", url: "https://youtube.com", icon: "🤩", mode: "Privat" },
-  { name: "Spotify", url: "https://open.spotify.com", icon: "🎵", mode: "Privat" },
-  { name: "Pinterest", url: "https://www.pinterest.com", icon: "💅", mode: "Privat" },
-  { name: "Maps", url: "https://www.google.com/maps", icon: "🧭", mode: "Privat" },
-  { name: "Gmail", url: "https://mail.google.com", icon: "📨", mode: "Arbejde" },
-  { name: "Kalender", url: "https://calendar.google.com", icon: "📆", mode: "Arbejde" },
-  { name: "Notion", url: "https://www.notion.so", icon: "🧠", mode: "Arbejde" },
-  { name: "Slack", url: "https://slack.com/signin", icon: "⚡", mode: "Arbejde" },
-  { name: "GitHub", url: "https://github.com", icon: "👾", mode: "Arbejde" },
-  { name: "ChatGPT", url: "https://chatgpt.com", icon: "🤖", mode: "Arbejde" },
-  { name: "Google Drive", url: "https://drive.google.com", icon: "☁", mode: "Studie" },
-  { name: "Google Docs", url: "https://docs.google.com", icon: "📄", mode: "Studie" },
-  { name: "Moodle", url: "https://moodle.org", icon: "🎓", mode: "Studie" },
-  { name: "Oversæt", url: "https://translate.google.com", icon: "🗣", mode: "Studie" },
+  { name: "YouTube", url: "https://youtube.com", icon: "🤩", mode: "Personal" },
+  { name: "Spotify", url: "https://open.spotify.com", icon: "🎵", mode: "Personal" },
+  { name: "Pinterest", url: "https://www.pinterest.com", icon: "💅", mode: "Personal" },
+  { name: "Maps", url: "https://www.google.com/maps", icon: "🧭", mode: "Personal" },
+  { name: "Gmail", url: "https://mail.google.com", icon: "📨", mode: "Work" },
+  { name: "Calendar", url: "https://calendar.google.com", icon: "📆", mode: "Work" },
+  { name: "Notion", url: "https://www.notion.so", icon: "🧠", mode: "Work" },
+  { name: "Slack", url: "https://slack.com/signin", icon: "⚡", mode: "Work" },
+  { name: "GitHub", url: "https://github.com", icon: "👾", mode: "Work" },
+  { name: "ChatGPT", url: "https://chatgpt.com", icon: "🤖", mode: "Work" },
+  { name: "Google Drive", url: "https://drive.google.com", icon: "☁", mode: "Study" },
+  { name: "Google Docs", url: "https://docs.google.com", icon: "📄", mode: "Study" },
+  { name: "Moodle", url: "https://moodle.org", icon: "🎓", mode: "Study" },
+  { name: "Translate", url: "https://translate.google.com", icon: "🗣", mode: "Study" },
   { name: "Wikipedia", url: "https://www.wikipedia.org", icon: "📚", mode: "Random" }
 ];
 
@@ -51,30 +51,30 @@ const THEMES = [
 const FALLBACK_LOCATION = {
   latitude: 55.6761,
   longitude: 12.5683,
-  city: "Din lokation"
+  city: "Your location"
 };
 
 const DEFAULT_STATE = {
-  userName: "Dit navn",
+  userName: "Your name",
   theme: "light",
   focus: "",
   bookmarksPresetVersion: 0,
   modeOrder: createDefaultModeOrder(),
   collapsedModes: createDefaultCollapsedModes(),
   apps: [
-    { id: makeId(), name: "YouTube", url: "https://youtube.com", icon: "🤩", mode: "Privat" },
-    { id: makeId(), name: "Spotify", url: "https://open.spotify.com", icon: "🎵", mode: "Privat" },
-    { id: makeId(), name: "Pinterest", url: "https://www.pinterest.com", icon: "💅", mode: "Privat" },
-    { id: makeId(), name: "Maps", url: "https://www.google.com/maps", icon: "🧭", mode: "Privat" },
-    { id: makeId(), name: "Gmail", url: "https://mail.google.com", icon: "📨", mode: "Arbejde" },
-    { id: makeId(), name: "Slack", url: "https://slack.com/signin", icon: "⚡", mode: "Arbejde" },
-    { id: makeId(), name: "Notion", url: "https://www.notion.so", icon: "🧠", mode: "Arbejde" },
-    { id: makeId(), name: "GitHub", url: "https://github.com", icon: "👾", mode: "Arbejde" },
-    { id: makeId(), name: "ChatGPT", url: "https://chatgpt.com", icon: "🤖", mode: "Arbejde" },
-    { id: makeId(), name: "Moodle", url: "https://moodle.org", icon: "🎓", mode: "Studie" },
-    { id: makeId(), name: "Google Drive", url: "https://drive.google.com", icon: "☁", mode: "Studie" },
-    { id: makeId(), name: "Google Docs", url: "https://docs.google.com", icon: "📄", mode: "Studie" },
-    { id: makeId(), name: "Oversæt", url: "https://translate.google.com", icon: "🗣", mode: "Studie" },
+    { id: makeId(), name: "YouTube", url: "https://youtube.com", icon: "🤩", mode: "Personal" },
+    { id: makeId(), name: "Spotify", url: "https://open.spotify.com", icon: "🎵", mode: "Personal" },
+    { id: makeId(), name: "Pinterest", url: "https://www.pinterest.com", icon: "💅", mode: "Personal" },
+    { id: makeId(), name: "Maps", url: "https://www.google.com/maps", icon: "🧭", mode: "Personal" },
+    { id: makeId(), name: "Gmail", url: "https://mail.google.com", icon: "📨", mode: "Work" },
+    { id: makeId(), name: "Slack", url: "https://slack.com/signin", icon: "⚡", mode: "Work" },
+    { id: makeId(), name: "Notion", url: "https://www.notion.so", icon: "🧠", mode: "Work" },
+    { id: makeId(), name: "GitHub", url: "https://github.com", icon: "👾", mode: "Work" },
+    { id: makeId(), name: "ChatGPT", url: "https://chatgpt.com", icon: "🤖", mode: "Work" },
+    { id: makeId(), name: "Moodle", url: "https://moodle.org", icon: "🎓", mode: "Study" },
+    { id: makeId(), name: "Google Drive", url: "https://drive.google.com", icon: "☁", mode: "Study" },
+    { id: makeId(), name: "Google Docs", url: "https://docs.google.com", icon: "📄", mode: "Study" },
+    { id: makeId(), name: "Translate", url: "https://translate.google.com", icon: "🗣", mode: "Study" },
     { id: makeId(), name: "Wikipedia", url: "https://www.wikipedia.org", icon: "📚", mode: "Random" }
   ]
 };
@@ -188,6 +188,18 @@ function createDefaultModeOrder() {
   return [...MODES];
 }
 
+function normalizeModeName(value) {
+  if (typeof value !== "string") return null;
+  const trimmed = value.trim();
+  const legacyMap = {
+    Privat: "Personal",
+    Arbejde: "Work",
+    Studie: "Study"
+  };
+  const mapped = legacyMap[trimmed] || trimmed;
+  return MODES.includes(mapped) ? mapped : null;
+}
+
 function normalizeModeOrder(value) {
   if (!Array.isArray(value)) {
     return createDefaultModeOrder();
@@ -196,9 +208,10 @@ function normalizeModeOrder(value) {
   const seen = new Set();
   const cleaned = [];
   for (const mode of value) {
-    if (!MODES.includes(mode) || seen.has(mode)) continue;
-    seen.add(mode);
-    cleaned.push(mode);
+    const normalizedMode = normalizeModeName(mode);
+    if (!normalizedMode || seen.has(normalizedMode)) continue;
+    seen.add(normalizedMode);
+    cleaned.push(normalizedMode);
   }
 
   for (const mode of MODES) {
@@ -224,8 +237,10 @@ function normalizeCollapsedModes(value) {
     return defaults;
   }
   const normalized = { ...defaults };
-  for (const mode of MODES) {
-    normalized[mode] = Boolean(value[mode]);
+  for (const [rawMode, rawValue] of Object.entries(value)) {
+    const normalizedMode = normalizeModeName(rawMode);
+    if (!normalizedMode) continue;
+    normalized[normalizedMode] = Boolean(rawValue);
   }
   return normalized;
 }
@@ -307,7 +322,7 @@ function normalizeApp(app) {
   const name = String(app.name || "").trim();
   const url = normalizeUrl(String(app.url || "").trim());
   const icon = String(app.icon || "").trim().slice(0, 3);
-  const mode = MODES.includes(app.mode) ? app.mode : MODES[0];
+  const mode = normalizeModeName(app.mode) || MODES[0];
   if (!name || !url) return null;
   return {
     id: app.id || makeId(),
@@ -329,7 +344,7 @@ function renderClock() {
 function renderGreeting() {
   const now = new Date();
   const hour = now.getHours();
-  const greeting = hour < 12 ? "Godmorgen" : hour < 18 ? "Goddag" : "Godaften";
+  const greeting = hour < 12 ? "Good morning" : hour < 18 ? "Good day" : "Good evening";
   ui.greeting.textContent = `${greeting}, ${state.userName}`;
 }
 
@@ -356,7 +371,7 @@ function renderThemeButtons() {
 
     const check = document.createElement("span");
     check.className = "theme-check";
-    check.textContent = state.theme === theme.id ? "Valgt" : "";
+    check.textContent = state.theme === theme.id ? "Selected" : "";
 
     btn.appendChild(left);
     btn.appendChild(check);
@@ -432,11 +447,11 @@ function renderSections() {
     modeDragHandle.dataset.modeDragHandle = mode;
     modeDragHandle.draggable = !isSearching;
     modeDragHandle.title = isSearching
-      ? "Slå søgning fra for at flytte sektioner"
-      : "Træk sektion";
+      ? "Clear search to reorder sections"
+      : "Drag section";
     modeDragHandle.setAttribute(
       "aria-label",
-      isSearching ? "Slå søgning fra for at flytte sektioner" : "Træk sektion"
+      isSearching ? "Clear search to reorder sections" : "Drag section"
     );
     addBtn.dataset.addMode = mode;
     section.classList.toggle("collapsed", collapsed);
@@ -445,7 +460,7 @@ function renderSections() {
     if (filteredApps.length === 0) {
       const empty = document.createElement("div");
       empty.className = "empty-row";
-      empty.textContent = "Ingen apps endnu.";
+      empty.textContent = "No apps yet.";
       grid.appendChild(empty);
     } else {
       for (const app of filteredApps) {
@@ -468,9 +483,9 @@ function renderSections() {
         dragHandle.draggable = !isSearching;
         dragHandle.setAttribute(
           "aria-label",
-          isSearching ? "Slå søgning fra for at flytte apps" : "Træk for at flytte app"
+          isSearching ? "Clear search to reorder apps" : "Drag to reorder app"
         );
-        dragHandle.title = isSearching ? "Slå søgning fra for at flytte apps" : "Træk for at flytte app";
+        dragHandle.title = isSearching ? "Clear search to reorder apps" : "Drag to reorder app";
         editBtn.dataset.editId = app.id;
         deleteBtn.dataset.deleteId = app.id;
 
@@ -484,7 +499,7 @@ function renderSections() {
   if (isSearching && visibleCount === 0) {
     const empty = document.createElement("div");
     empty.className = "empty-row";
-    empty.textContent = "Ingen apps matcher din søgning.";
+    empty.textContent = "No apps match your search.";
     ui.appsSections.appendChild(empty);
     return;
   }
@@ -518,7 +533,7 @@ function onSectionsClick(event) {
   if (deleteId) {
     const app = state.apps.find((item) => item.id === deleteId);
     if (!app) return;
-    if (!window.confirm(`Slet "${app.name}"?`)) return;
+    if (!window.confirm(`Delete "${app.name}"?`)) return;
     state.apps = state.apps.filter((item) => item.id !== app.id);
     saveState();
     renderSections();
@@ -737,7 +752,7 @@ function reorderAppsInMode(mode, movingId, anchorId, place) {
 
 function openAppDialog(app = null, preferredMode = state.modeOrder[0] || MODES[0]) {
   const isEditing = Boolean(app);
-  ui.dialogTitle.textContent = isEditing ? "Rediger app" : "Tilføj app";
+  ui.dialogTitle.textContent = isEditing ? "Edit app" : "Add app";
   ui.appIdInput.value = isEditing ? app.id : "";
   ui.appNameInput.value = isEditing ? app.name : "";
   ui.appUrlInput.value = isEditing ? app.url : "";
@@ -834,13 +849,13 @@ async function loadWeather() {
     ui.weatherText.textContent = `${weatherCodeToText(weatherCode)} · ${location.city}`;
   } catch {
     ui.weatherTemp.textContent = "--°";
-    ui.weatherText.textContent = `Kunne ikke hente vejr · ${location.city}`;
+    ui.weatherText.textContent = `Could not load weather · ${location.city}`;
   }
 }
 
 function setWeatherLoading() {
   ui.weatherTemp.textContent = "--°";
-  ui.weatherText.textContent = "Henter vejr...";
+  ui.weatherText.textContent = "Loading weather...";
 }
 
 async function resolveLocation() {
@@ -861,7 +876,7 @@ async function resolveLocation() {
     return {
       latitude: payload.latitude,
       longitude: payload.longitude,
-      city: String(payload.city || "Omtrentlig lokation")
+      city: String(payload.city || "Approximate location")
     };
   } catch {
     return FALLBACK_LOCATION;
@@ -879,7 +894,7 @@ function resolveBrowserLocation() {
         resolve({
           latitude: position.coords.latitude,
           longitude: position.coords.longitude,
-          city: "Din lokation"
+          city: "Your location"
         });
       },
       () => resolve(null),
@@ -894,36 +909,36 @@ function resolveBrowserLocation() {
 
 function weatherCodeToText(code) {
   const map = {
-    0: "Klart",
-    1: "Let skyet",
-    2: "Delvist skyet",
-    3: "Overskyet",
-    45: "Tåge",
-    48: "Rimtåge",
-    51: "Støvregn",
-    53: "Støvregn",
-    55: "Støvregn",
-    56: "Isslag",
-    57: "Isslag",
-    61: "Regn",
-    63: "Regn",
-    65: "Kraftig regn",
-    66: "Isslag",
-    67: "Isslag",
-    71: "Sne",
-    73: "Sne",
-    75: "Kraftig sne",
-    77: "Snegryn",
-    80: "Byger",
-    81: "Byger",
-    82: "Kraftige byger",
-    85: "Snebyger",
-    86: "Snebyger",
-    95: "Torden",
-    96: "Torden/hagl",
-    99: "Torden/hagl"
+    0: "Clear",
+    1: "Mainly clear",
+    2: "Partly cloudy",
+    3: "Overcast",
+    45: "Fog",
+    48: "Depositing rime fog",
+    51: "Drizzle",
+    53: "Drizzle",
+    55: "Dense drizzle",
+    56: "Freezing drizzle",
+    57: "Freezing drizzle",
+    61: "Rain",
+    63: "Rain",
+    65: "Heavy rain",
+    66: "Freezing rain",
+    67: "Freezing rain",
+    71: "Snow",
+    73: "Snow",
+    75: "Heavy snow",
+    77: "Snow grains",
+    80: "Rain showers",
+    81: "Rain showers",
+    82: "Violent showers",
+    85: "Snow showers",
+    86: "Snow showers",
+    95: "Thunderstorm",
+    96: "Thunderstorm/hail",
+    99: "Thunderstorm/hail"
   };
-  return map[code] || "Vejr";
+  return map[code] || "Weather";
 }
 
 function readState() {
